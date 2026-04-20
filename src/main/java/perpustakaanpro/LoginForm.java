@@ -9,6 +9,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
+// Explicit imports even if in same package to help IDE indexing
+import perpustakaanpro.UITheme;
+import perpustakaanpro.PasswordUtil;
+
 /**
  * LoginForm - Halaman login modern dengan animasi partikel dan glassmorphism.
  */
@@ -31,6 +35,7 @@ public class LoginForm extends JFrame {
         setMinimumSize(new Dimension(760, 480));
         setLocationRelativeTo(null);
         setUndecorated(true);
+        
         addComponentListener(new java.awt.event.ComponentAdapter() {
             @Override
             public void componentResized(java.awt.event.ComponentEvent e) {
@@ -218,8 +223,6 @@ public class LoginForm extends JFrame {
         sep.setOpaque(false);
         sep.setPreferredSize(new Dimension(200, 10));
         panel.add(sep, gc);
-
-        // Removed feature bullets
 
         return panel;
     }
@@ -409,10 +412,14 @@ public class LoginForm extends JFrame {
         t.addActionListener(e -> {
             if (count[0] >= dx.length) {
                 t.stop();
-                comp.setLocation(origin);
+                if (comp.isShowing()) comp.setLocation(origin);
             } else {
-                comp.setLocation(origin.x + dx[count[0]], origin.y);
-                count[0]++;
+                if (comp.isShowing()) {
+                    comp.setLocation(origin.x + dx[count[0]], origin.y);
+                    count[0]++;
+                } else {
+                    t.stop();
+                }
             }
         });
         t.start();
@@ -447,7 +454,7 @@ public class LoginForm extends JFrame {
 
         addWindowListener(new WindowAdapter() {
             @Override public void windowClosing(WindowEvent e) {
-                particleTimer.stop();
+                if (particleTimer != null) particleTimer.stop();
             }
         });
     }

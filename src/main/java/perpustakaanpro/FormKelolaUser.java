@@ -19,6 +19,8 @@ public class FormKelolaUser extends JPanel {
     private JPasswordField txtPassword;
     private JComboBox<String> cbRole;
     private User selectedUser = null;
+    private JButton btnSimpan;
+    private JLabel lblMode;
 
     public FormKelolaUser() {
         this.userDAO = new UserDAO();
@@ -50,6 +52,14 @@ public class FormKelolaUser extends JPanel {
         lblTitle.setFont(UITheme.FONT_HEADER);
         lblTitle.setForeground(UITheme.TEXT_PRIMARY);
         titleBar.add(lblTitle, BorderLayout.WEST);
+
+        lblMode = new JLabel("MODE: TAMBAH USER");
+        lblMode.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblMode.setForeground(UITheme.ACCENT_GREEN);
+        lblMode.setBackground(new Color(72, 187, 120, 25));
+        lblMode.setOpaque(true);
+        lblMode.setBorder(BorderFactory.createEmptyBorder(4, 12, 4, 12));
+        titleBar.add(lblMode, BorderLayout.EAST);
         
         root.add(titleBar, BorderLayout.NORTH);
 
@@ -79,17 +89,17 @@ public class FormKelolaUser extends JPanel {
         formPanel.add(cbRole);
         formPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        JButton btnSimpan = UITheme.createButton("Simpan", UITheme.ACCENT_GREEN);
+        btnSimpan = UITheme.createButton("✓ Simpan User Baru", UITheme.ACCENT_GREEN);
         btnSimpan.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         btnSimpan.addActionListener(e -> simpanData());
         formPanel.add(btnSimpan);
         
         formPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        JButton btnClear = UITheme.createButton("Bersihkan Form", UITheme.BG_FIELD);
-        btnClear.setForeground(UITheme.TEXT_SECONDARY);
-        btnClear.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        btnClear.addActionListener(e -> clearForm());
-        formPanel.add(btnClear);
+        JButton btnTambah = UITheme.createButton("➕ Tambah User Baru", UITheme.BG_FIELD);
+        btnTambah.setForeground(UITheme.ACCENT_BLUE);
+        btnTambah.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        btnTambah.addActionListener(e -> clearForm());
+        formPanel.add(btnTambah);
 
         root.add(formPanel, BorderLayout.WEST);
 
@@ -129,6 +139,12 @@ public class FormKelolaUser extends JPanel {
                     txtUsername.setText(selectedUser.getUsername());
                     txtPassword.setText("");
                     cbRole.setSelectedItem(selectedUser.getRole());
+                    
+                    btnSimpan.setText("💾 Update Data User");
+                    btnSimpan.setBackground(UITheme.ACCENT_YELLOW);
+                    lblMode.setText("MODE: EDIT USER (ID: " + selectedUser.getId() + ")");
+                    lblMode.setForeground(UITheme.ACCENT_YELLOW);
+                    lblMode.setBackground(new Color(236, 201, 75, 25));
                 }
             }
         });
@@ -174,6 +190,12 @@ public class FormKelolaUser extends JPanel {
         txtPassword.setText("");
         cbRole.setSelectedIndex(0);
         table.clearSelection();
+        
+        btnSimpan.setText("✓ Simpan User Baru");
+        btnSimpan.setBackground(UITheme.ACCENT_GREEN);
+        lblMode.setText("MODE: TAMBAH USER");
+        lblMode.setForeground(UITheme.ACCENT_GREEN);
+        lblMode.setBackground(new Color(72, 187, 120, 25));
     }
 
     private void simpanData() {
