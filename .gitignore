@@ -1,0 +1,11 @@
+target/
+*.class
+.idea/
+*.iml
+.project
+.settings/
+.classpath
+bin/
+qr_codes/
+*.db
+.DS_Store
